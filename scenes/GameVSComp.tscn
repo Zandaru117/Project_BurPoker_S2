@@ -1,39 +1,35 @@
-[gd_scene load_steps=7 format=3 uid="uid://2gymps8mmgsb"]
+[gd_scene format=3 uid="uid://2gymps8mmgsb"]
 
-[ext_resource type="Script" uid="uid://btqeoeugn3h8u" path="res://scripts/game/Game_VS_Comp.gd" id="1_lpfnd"]
-[ext_resource type="PackedScene" uid="uid://c1716d52i0x8e" path="res://scenes/Hand.tscn" id="2_qrow6"]
-[ext_resource type="Script" uid="uid://56moeaex7uaq" path="res://scripts/game/Deck.gd" id="2_xiwkc"]
+[ext_resource type="Script" uid="uid://dapx2ktq578ar" path="res://scripts/ui/screens/GameVSComp.gd" id="1_uvkcn"]
+[ext_resource type="Script" uid="uid://c4s4082ui0l4x" path="res://scripts/game_core/Deck.gd" id="3_uvkcn"]
 [ext_resource type="PackedScene" uid="uid://dyn05tsxr2a55" path="res://scenes/Card.tscn" id="3_xiwkc"]
-[ext_resource type="Script" uid="uid://bbw17kg7dhx3w" path="res://scripts/game/Hand.gd" id="4_uvkcn"]
+[ext_resource type="Script" uid="uid://dop55jqodmg44" path="res://scripts/game_core/Hand.gd" id="4_qrow6"]
 [ext_resource type="PackedScene" uid="uid://dncaxcn7domq0" path="res://scenes/DropZone.tscn" id="6_ihu2o"]
 
-[node name="GameVSComp" type="Node2D"]
-script = ExtResource("1_lpfnd")
-hand_scene = ExtResource("2_qrow6")
+[node name="GameVSComp" type="Node2D" unique_id=575866660]
+script = ExtResource("1_uvkcn")
 
-[node name="BackToMenuButton" type="Button" parent="."]
+[node name="BackToMenuButton" type="Button" parent="." unique_id=18174757]
 offset_left = 35.0
 offset_top = 35.0
 offset_right = 179.0
 offset_bottom = 102.0
 text = "Back to menu"
 
-[node name="Deck" type="Node" parent="."]
-script = ExtResource("2_xiwkc")
+[node name="Deck" type="Node" parent="." unique_id=870473100]
+script = ExtResource("3_uvkcn")
 card_scene = ExtResource("3_xiwkc")
-metadata/_custom_type_script = "uid://56moeaex7uaq"
 
-[node name="Hand" type="Node" parent="."]
-script = ExtResource("4_uvkcn")
-metadata/_custom_type_script = "uid://bbw17kg7dhx3w"
+[node name="Hand" type="Node" parent="." unique_id=1707930740]
+script = ExtResource("4_qrow6")
 
-[node name="Player_DropZone" parent="." instance=ExtResource("6_ihu2o")]
+[node name="Player_DropZone" parent="." unique_id=1213455200 instance=ExtResource("6_ihu2o")]
 position = Vector2(476, 310)
 
-[node name="Enemy_DropZone" parent="." instance=ExtResource("6_ihu2o")]
+[node name="Enemy_DropZone" parent="." unique_id=1392156895 instance=ExtResource("6_ihu2o")]
 position = Vector2(640, 310)
 
-[node name="Score" type="Label" parent="."]
+[node name="Score" type="Label" parent="." unique_id=1008125837]
 offset_left = 83.0
 offset_top = 177.0
 offset_right = 218.0
